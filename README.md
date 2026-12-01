@@ -61,3 +61,38 @@ And applied edge detection on top via:
 
 
 After detection the lines, we fine tuned parameters such as speed and steering angle based on how much the car was off lane center and whether a left or right turn was coming up. To remove oversteering a moving average was used taking the previous error and the current error into account, both equally weighted. This removed the wiggling from left to right.
+
+
+## Deliverable week 7
+### Task 1
+Host: 
+17:00.0 Ethernet controller: Mellanox Technologies MT42822 BlueField-2 integrated ConnectX-6 Dx network controller (rev 01)
+17:00.1 Ethernet controller: Mellanox Technologies MT42822 BlueField-2 integrated ConnectX-6 Dx network controller (rev 01)
+17:00.2 DMA controller: Mellanox Technologies MT42822 BlueField-2 SoC Management Interface (rev 01)
+
+DOCA devices:
+PCI: 0000:03:00.0
+PCI: 0000:03:00.1
+
+### PCI: 0000:03:00.0
+compress
+        task_compress_deflate                         supported
+        task_compress_deflate_get_max_buf_size        2097152
+        task_compress_deflate_get_max_buf_list_len    256
+        task_decompress_deflate                       supported
+        task_decompress_deflate_get_max_buf_size      2097152
+        task_decompress_deflate_get_max_buf_list_len  256
+        task_decompress_lz4_stream                    unsupported
+        task_decompress_lz4_stream_get_max_buf_size   0
+        task_decompress_lz4_stream_get_max_buf_list_len0
+        task_decompress_lz4_block                     unsupported
+        task_decompress_lz4_block_get_max_buf_size    0
+        task_decompress_lz4_block_get_max_buf_list_len0
+        max_num_tasks                                 65536
+        
+        
+### Task Execution
+"The quick brown fox jumps over the lazy dog."
+
+Good stopping condition: done variable in the app state that is set in the decompress task completed callback; the loop checks if the task was completed, stops, then the resources are cleaned.
+
